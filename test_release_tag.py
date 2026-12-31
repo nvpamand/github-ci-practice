@@ -17,3 +17,8 @@ class ReleaseTagTests(unittest.TestCase):
     def test_unknown_change(self):
         with self.assertRaises(ValueError):
             next_tag("v0.1.0", "surprise")
+
+    def test_major_resets_minor_and_patch(self):
+        self.assertEqual(
+            next_tag("v1.2.3", "major"),
+            "v2.0.0")
