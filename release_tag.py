@@ -12,4 +12,6 @@ def next_tag(tag, change):
         return f"v{major}.{minor}.{patch + 1}"
     if change == "minor":
         return f"v{major}.{minor + 1}.0"
+    if change == "major":
+        return f"v{major + 1}.0.0"
     raise ValueError(f"Unknown change: {change}")
